@@ -9,119 +9,207 @@
   html,body { height:100%; overflow:hidden; }
   body {
     font-family:"PingFang SC","Microsoft YaHei","Noto Serif SC",serif;
-    background:linear-gradient(180deg,#0b1026 0%,#141b3d 38%,#27305c 68%,#3a4470 100%);
+    background:linear-gradient(180deg,#0a0f28 0%,#131a3e 36%,#26305e 66%,#3d4878 100%);
     color:#fdf6e9; position:relative; user-select:none;
   }
-  #snow { position:fixed; inset:0; z-index:6; pointer-events:none; }
-  .moon {
-    position:absolute; top:6%; right:9%; width:86px; height:86px; border-radius:50%;
+  #snow { position:fixed; inset:0; z-index:12; pointer-events:none; }
+  /* 页面选择 */
+  .nav{position:fixed;top:14px;left:14px;z-index:30;display:flex;gap:4px;padding:4px;border-radius:999px;
+    background:rgba(12,16,40,.55);border:1px solid rgba(255,215,160,.35);backdrop-filter:blur(8px);
+    box-shadow:0 8px 24px rgba(0,0,0,.35);}
+  .nav a{color:#f3e9d2;text-decoration:none;font-size:14px;letter-spacing:.18em;text-indent:.18em;
+    padding:7px 16px;border-radius:999px;transition:all .25s;}
+  .nav a:hover{background:rgba(255,215,160,.16);}
+  .nav a.on{background:linear-gradient(180deg,#ffb35c,#ef6c3a);color:#fff8ec;font-weight:700;
+    box-shadow:0 4px 14px rgba(240,106,59,.5);}
+  /* 屋檐与冰凌 */
+  .roof{position:absolute;top:0;left:0;right:0;z-index:4;pointer-events:none;}
+  .roof svg{width:100%;height:74px;display:block;}
+  .moon{position:absolute;top:9%;right:8%;width:84px;height:84px;border-radius:50%;z-index:1;
     background:radial-gradient(circle at 38% 36%,#fffbe8,#f7e7b4 58%,#ecd28a);
-    box-shadow:0 0 42px 14px rgba(247,231,180,.45),0 0 120px 46px rgba(247,231,180,.18);
-    z-index:1;
-  }
-  .moon::after{content:"";position:absolute;inset:14px 20px auto auto;width:16px;height:16px;border-radius:50%;background:rgba(220,195,130,.35);box-shadow:-26px 24px 0 -3px rgba(220,195,130,.3),-8px 44px 0 -5px rgba(220,195,130,.28);}
+    box-shadow:0 0 42px 14px rgba(247,231,180,.45),0 0 130px 52px rgba(247,231,180,.16);}
+  .moon::after{content:"";position:absolute;inset:14px 20px auto auto;width:15px;height:15px;border-radius:50%;
+    background:rgba(220,195,130,.35);box-shadow:-25px 23px 0 -3px rgba(220,195,130,.3),-8px 42px 0 -5px rgba(220,195,130,.28);}
   .stars i{position:absolute;border-radius:50%;background:#fff;opacity:.75;animation:twinkle 2.6s ease-in-out infinite alternate;}
   @keyframes twinkle{from{opacity:.25;transform:scale(.8)}to{opacity:.95;transform:scale(1.15)}}
-  /* 梅枝 */
-  .plum{position:absolute;top:-8px;left:-14px;width:min(46vw,340px);z-index:3;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35));}
+  .plum{position:absolute;top:34px;left:-16px;width:min(48vw,360px);z-index:3;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35));}
   /* 灯笼 */
-  .lantern{position:absolute;top:0;z-index:3;text-align:center;transform-origin:top center;animation:sway 4.6s ease-in-out infinite alternate;}
-  .lantern .rope{width:2px;height:64px;background:linear-gradient(#d9b26a,#d9b26a);margin:0 auto;}
-  .lantern .body{
-    width:62px;height:52px;margin:0 auto;border-radius:46% 46% 46% 46%/58% 58% 58% 58%;
+  .lantern{position:absolute;top:52px;z-index:5;text-align:center;transform-origin:top center;animation:sway 4.6s ease-in-out infinite alternate;}
+  .lantern .rope{width:2px;height:34px;background:#d9b26a;margin:0 auto;}
+  .lantern .body{width:62px;height:52px;margin:0 auto;border-radius:46%/58%;
     background:radial-gradient(circle at 50% 42%,#ffb35c,#f06a3b 62%,#c63d22);
-    box-shadow:0 0 34px 8px rgba(255,150,70,.5),inset 0 0 0 2px rgba(255,215,150,.35);
-    display:flex;align-items:center;justify-content:center;
-    font-size:24px;font-weight:700;color:#ffe9b8;text-shadow:0 1px 3px rgba(120,30,0,.6);
-  }
+    box-shadow:0 0 36px 9px rgba(255,150,70,.55),inset 0 0 0 2px rgba(255,215,150,.35);
+    display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:#ffe9b8;
+    text-shadow:0 1px 3px rgba(120,30,0,.6);}
   .lantern .tassel{width:3px;height:30px;margin:2px auto 0;background:repeating-linear-gradient(90deg,#e8b84b 0 1px,transparent 1px 3px);}
-  .lantern.l1{left:6%;} .lantern.l2{right:5%;animation-delay:-2.2s;}
-  .lantern.l2 .rope{height:110px;}
+  .lantern.l1{left:7%;} .lantern.l2{right:6%;animation-delay:-2.2s;} .lantern.l2 .rope{height:66px;}
   @keyframes sway{from{transform:rotate(-3.4deg)}to{transform:rotate(3.4deg)}}
-  /* 远山与松林 */
-  .hills{position:absolute;left:0;right:0;bottom:0;height:34vh;z-index:1;pointer-events:none;}
+  /* 太极图 */
+  .taiji{position:absolute;top:15%;left:7%;width:74px;height:74px;z-index:2;opacity:.92;
+    animation:spin 26s linear infinite;filter:drop-shadow(0 0 18px rgba(255,217,143,.35));}
+  .taiji-cap{position:absolute;top:calc(15% + 80px);left:7%;width:74px;text-align:center;z-index:2;
+    font-size:12px;letter-spacing:.3em;text-indent:.3em;color:rgba(255,233,196,.85);}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .hills{position:absolute;left:0;right:0;bottom:0;height:36vh;z-index:1;pointer-events:none;}
   .ground{position:absolute;left:0;right:0;bottom:-6vh;height:24vh;z-index:2;pointer-events:none;
-    background:radial-gradient(ellipse 90% 100% at 50% 108%,#ffffff 62%,#e8eefc 78%,rgba(232,238,252,0) 100%);}
+    background:radial-gradient(ellipse 92% 100% at 50% 108%,#ffffff 62%,#e8eefc 78%,rgba(232,238,252,0) 100%);}
+  /* 老屋 */
+  .house{position:absolute;right:3.5%;bottom:13vh;width:min(30vw,215px);z-index:3;pointer-events:none;}
+  .smoke i{position:absolute;width:16px;height:16px;border-radius:50%;background:rgba(240,244,255,.55);filter:blur(5px);
+    animation:smokeUp 4.4s ease-out infinite;}
+  .smoke i:nth-child(2){animation-delay:-1.5s;} .smoke i:nth-child(3){animation-delay:-3s;}
+  @keyframes smokeUp{0%{transform:translate(0,0) scale(.6);opacity:0}35%{opacity:.8}100%{transform:translate(26px,-74px) scale(1.9);opacity:0}}
+  /* 九九消寒图 */
+  .jiujiu{position:absolute;left:16px;bottom:16px;z-index:20;width:118px;padding:10px 10px 8px;border-radius:14px;
+    background:rgba(253,246,230,.92);box-shadow:0 12px 30px rgba(6,8,30,.45);cursor:pointer;text-align:center;}
+  .jiujiu .t{font-size:13px;font-weight:700;letter-spacing:.34em;text-indent:.34em;color:#8a4a1f;}
+  .jiujiu .grid{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;margin:8px 2px 6px;}
+  .jiujiu .grid i{aspect-ratio:1;border-radius:50%;border:1.4px solid #d8a7b8;background:#fff;}
+  .jiujiu .grid i.fill{background:radial-gradient(circle at 40% 35%,#ff9eb8,#e56b93);border-color:#e56b93;
+    animation:pop .35s cubic-bezier(.2,1.6,.4,1);}
+  @keyframes pop{0%{transform:scale(.3)}100%{transform:scale(1)}}
+  .jiujiu .n{font-size:11px;letter-spacing:.14em;color:#a06a3a;}
+  /* 蒸笼酒坛 */
+  .props{position:absolute;right:16px;bottom:14px;z-index:6;width:min(30vw,170px);pointer-events:none;}
   /* 主文案 */
-  .wrap{position:relative;z-index:5;height:100%;display:flex;flex-direction:column;align-items:center;padding:7vh 20px 0;text-align:center;}
+  .wrap{position:relative;z-index:8;height:100%;display:flex;flex-direction:column;align-items:center;padding:9vh 20px 0;text-align:center;}
   .seal{display:inline-block;padding:3px 12px;border:1.5px solid rgba(255,205,140,.75);border-radius:999px;
     color:#ffd9a0;font-size:13px;letter-spacing:.42em;text-indent:.42em;background:rgba(20,26,58,.35);backdrop-filter:blur(3px);}
-  h1{margin-top:14px;font-size:clamp(64px,15vw,118px);line-height:1.05;font-weight:800;letter-spacing:.14em;text-indent:.14em;
+  h1{margin-top:12px;font-size:clamp(60px,14vw,112px);line-height:1.05;font-weight:800;letter-spacing:.14em;text-indent:.14em;
     background:linear-gradient(180deg,#fff8e6,#ffd98f 68%,#f2b45c);-webkit-background-clip:text;background-clip:text;color:transparent;
     filter:drop-shadow(0 6px 22px rgba(255,190,90,.28));}
-  .sub{margin-top:10px;font-size:clamp(16px,4.4vw,21px);letter-spacing:.3em;text-indent:.3em;color:#ffeecb;}
-  .poem{margin-top:16px;max-width:520px;font-size:clamp(13.5px,3.8vw,16px);line-height:2;color:rgba(240,244,255,.88);}
+  .sub{margin-top:9px;font-size:clamp(16px,4.4vw,21px);letter-spacing:.3em;text-indent:.3em;color:#ffeecb;}
+  .poem{margin-top:14px;max-width:540px;font-size:clamp(13.5px,3.8vw,16px);line-height:2;color:rgba(240,244,255,.9);
+    text-shadow:0 2px 12px rgba(8,10,34,.7);}
   .poem b{color:#ffd98f;font-weight:600;}
-  /* 碗 */
-  .stage{margin-top:auto;margin-bottom:15vh;position:relative;display:flex;flex-direction:column;align-items:center;}
-  .steam{position:absolute;bottom:118px;left:50%;transform:translateX(-50%);display:flex;gap:26px;z-index:4;pointer-events:none;}
-  .steam i{width:9px;height:52px;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.75),rgba(255,255,255,0));
+  /* 碗与雪人 */
+  .stage{margin-top:auto;margin-bottom:14.5vh;position:relative;display:flex;flex-direction:column;align-items:center;}
+  .snowman{position:absolute;left:-118px;bottom:6px;width:82px;z-index:3;pointer-events:none;}
+  .steam{position:absolute;bottom:118px;left:50%;transform:translateX(-50%);display:flex;gap:26px;z-index:4;pointer-events:none;transition:transform .3s;}
+  .steam i{width:9px;height:52px;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.78),rgba(255,255,255,0));
     filter:blur(4px);animation:rise 2.8s ease-in-out infinite;}
-  .steam i:nth-child(2){animation-delay:-.9s;height:64px;}
-  .steam i:nth-child(3){animation-delay:-1.8s;}
+  .steam i:nth-child(2){animation-delay:-.9s;height:64px;} .steam i:nth-child(3){animation-delay:-1.8s;}
   @keyframes rise{0%{transform:translateY(14px) scaleY(.7);opacity:0}45%{opacity:.95}100%{transform:translateY(-26px) scaleY(1.15);opacity:0}}
-  .bowl{position:relative;width:min(64vw,300px);cursor:pointer;transition:transform .25s;}
-  .bowl:active{transform:scale(.965);}
+  .steam.burst{transform:translateX(-50%) scale(1.55);}
+  .bowl{position:relative;width:min(62vw,296px);cursor:pointer;}
   .bowl svg{width:100%;display:block;filter:drop-shadow(0 16px 26px rgba(10,14,40,.45));}
-  .hint{margin-top:12px;font-size:13px;letter-spacing:.24em;text-indent:.24em;color:rgba(255,238,203,.85);}
-  .switch{margin-top:14px;display:flex;gap:10px;z-index:7;}
+  .bowl.wiggle{animation:wiggle .65s ease-in-out;}
+  @keyframes wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-2.4deg) translateY(-3px)}45%{transform:rotate(2.2deg)}70%{transform:rotate(-1.2deg) translateY(-2px)}}
+  #foodDumpling path,#foodTangyuan circle{transform-box:fill-box;transform-origin:center;}
+  .serving path,.serving circle{animation:dropIn .72s cubic-bezier(.25,1.5,.45,1) both;}
+  @keyframes dropIn{0%{transform:translateY(-64px) scale(.55);opacity:0}55%{transform:translateY(5px) scale(1.08);opacity:1}78%{transform:translateY(-4px) scale(.97)}100%{transform:translateY(0) scale(1);opacity:1}}
+  .hint{margin-top:11px;font-size:13px;letter-spacing:.24em;text-indent:.24em;color:rgba(255,238,203,.9);text-shadow:0 1px 8px rgba(8,10,34,.8);}
+  .switch{margin-top:13px;display:flex;gap:10px;z-index:9;}
   .switch button{appearance:none;border:1px solid rgba(255,205,140,.65);background:rgba(24,30,66,.55);color:#ffe9c4;
-    padding:8px 22px;border-radius:999px;font-size:15px;letter-spacing:.2em;text-indent:.2em;cursor:pointer;backdrop-filter:blur(4px);transition:all .25s;font-family:inherit;}
-  .switch button.on{background:linear-gradient(180deg,#ffb35c,#ef6c3a);color:#fff7e8;border-color:transparent;box-shadow:0 6px 20px rgba(240,106,59,.45);}
-  /* 祝福气泡 */
-  .bless{position:absolute;left:50%;bottom:calc(100% + 54px);transform:translate(-50%,10px);white-space:nowrap;
-    background:rgba(255,248,232,.96);color:#8a4a1f;font-size:16px;font-weight:600;letter-spacing:.06em;
-    padding:10px 20px;border-radius:999px;box-shadow:0 10px 28px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:all .45s cubic-bezier(.2,1.4,.4,1);z-index:8;}
+    padding:9px 24px;border-radius:999px;font-size:15px;letter-spacing:.2em;text-indent:.2em;cursor:pointer;backdrop-filter:blur(4px);
+    transition:all .25s;font-family:inherit;position:relative;overflow:hidden;}
+  .switch button:active{transform:scale(.94);}
+  .switch button.on{background:linear-gradient(180deg,#ffb35c,#ef6c3a);color:#fff7e8;border-color:transparent;box-shadow:0 6px 20px rgba(240,106,59,.5);}
+  .bless{position:absolute;left:50%;bottom:calc(100% + 56px);transform:translate(-50%,10px);white-space:nowrap;
+    background:rgba(255,248,232,.97);color:#8a4a1f;font-size:16px;font-weight:600;letter-spacing:.06em;
+    padding:10px 20px;border-radius:999px;box-shadow:0 10px 28px rgba(0,0,0,.3);opacity:0;pointer-events:none;
+    transition:all .45s cubic-bezier(.2,1.4,.4,1);z-index:10;}
   .bless.show{opacity:1;transform:translate(-50%,0);}
-  .bless::after{content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);border:8px solid transparent;border-top-color:rgba(255,248,232,.96);border-bottom:0;}
-  .heart{position:fixed;z-index:9;pointer-events:none;font-size:18px;animation:floatUp 1.9s ease-out forwards;}
-  @keyframes floatUp{to{transform:translate(var(--dx),-150px) rotate(var(--rot));opacity:0;}}
-  .date{position:absolute;right:18px;bottom:14px;z-index:5;font-size:12.5px;letter-spacing:.18em;color:rgba(70,84,140,.85);}
-  .back{position:absolute;left:18px;bottom:14px;z-index:7;font-size:13px;letter-spacing:.2em;color:rgba(70,84,140,.9);text-decoration:none;}
+  .bless::after{content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);border:8px solid transparent;border-top-color:rgba(255,248,232,.97);border-bottom:0;}
+  .heart{position:fixed;z-index:25;pointer-events:none;font-size:18px;animation:floatUp 1.9s ease-out forwards;}
+  @keyframes floatUp{to{transform:translate(var(--dx),-160px) rotate(var(--rot));opacity:0;}}
+  .date{position:absolute;right:18px;bottom:calc(14px + min(24vw,138px));z-index:5;font-size:12.5px;letter-spacing:.16em;color:rgba(255,238,203,.75);text-shadow:0 1px 8px rgba(8,10,34,.8);}
+  @media (max-width:640px){
+    .taiji{width:52px;height:52px;top:16%;left:5%;} .taiji-cap{top:calc(16% + 57px);left:5%;width:52px;font-size:11px;}
+    .house{display:none;} .snowman{display:none;}
+    .jiujiu{width:96px;bottom:12px;left:12px;}
+    .props{width:104px;right:10px;bottom:10px;}
+    .lantern.l1{left:4%;} .lantern.l2{right:4%;}
+    .date{display:none;}
+  }
   @media (max-height:640px){ .poem{display:none;} .stage{margin-bottom:11vh;} }
 </style>
 </head>
 <body>
+<nav class="nav">
+  <a href="./">圣诞树</a>
+  <a href="dongzhi.html" class="on">冬至</a>
+</nav>
+
 <div class="stars" id="stars"></div>
 <div class="moon"></div>
 
-<svg class="plum" viewBox="0 0 340 220" aria-hidden="true">
-  <path d="M-10 6 C70 26 128 58 176 108 C206 140 238 158 286 166" fill="none" stroke="#2b1c20" stroke-width="9" stroke-linecap="round"/>
-  <path d="M96 44 C128 30 160 30 196 44" fill="none" stroke="#2b1c20" stroke-width="6" stroke-linecap="round"/>
-  <path d="M150 84 C176 66 204 60 238 66" fill="none" stroke="#2b1c20" stroke-width="5" stroke-linecap="round"/>
+<div class="roof"><svg viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 0 H1440 V26 Q1080 62 720 58 Q360 62 0 26 Z" fill="#171e42"/>
+  <path d="M0 0 H1440 V14 Q1080 46 720 42 Q360 46 0 14 Z" fill="#ffffff" opacity=".92"/>
+  <g fill="#dfe9ff" opacity=".9">
+    <path d="M180 44 l5 26 l5-26Z"/><path d="M420 54 l5 32 l5-32Z"/><path d="M700 56 l5 24 l5-24Z"/>
+    <path d="M1010 54 l5 34 l5-34Z"/><path d="M1260 44 l5 26 l5-26Z"/>
+  </g>
+</svg></div>
+
+<svg class="plum" viewBox="0 0 360 230" aria-hidden="true">
+  <path d="M-10 6 C70 26 128 58 176 108 C206 140 240 160 292 168" fill="none" stroke="#2b1c20" stroke-width="9" stroke-linecap="round"/>
+  <path d="M96 44 C128 30 162 30 198 44" fill="none" stroke="#2b1c20" stroke-width="6" stroke-linecap="round"/>
+  <path d="M150 84 C178 66 208 60 242 66" fill="none" stroke="#2b1c20" stroke-width="5" stroke-linecap="round"/>
+  <g>
+    <ellipse cx="238" cy="52" rx="17" ry="11" fill="#33415e" transform="rotate(-18 238 52)"/>
+    <circle cx="254" cy="42" r="8" fill="#e8eefc"/><circle cx="257" cy="41" r="2" fill="#222"/>
+    <path d="M262 42 l10 2 l-9 4Z" fill="#f2a03c"/>
+    <path d="M222 58 l-22 12 l24 2Z" fill="#263254"/>
+    <path d="M246 62 l-2 12 M254 60 l2 12" stroke="#8a6a3a" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
   <g fill="#f6a8c1">
-    <circle cx="196" cy="44" r="11"/><circle cx="222" cy="52" r="8"/><circle cx="172" cy="34" r="7"/>
-    <circle cx="238" cy="66" r="10"/><circle cx="264" cy="76" r="7"/><circle cx="214" cy="58" r="6"/>
-    <circle cx="286" cy="166" r="10"/><circle cx="256" cy="152" r="8"/><circle cx="228" cy="136" r="6"/>
-    <circle cx="128" cy="66" r="8"/><circle cx="104" cy="50" r="6"/>
+    <circle cx="198" cy="44" r="11"/><circle cx="224" cy="52" r="8"/><circle cx="174" cy="34" r="7"/>
+    <circle cx="242" cy="66" r="10"/><circle cx="268" cy="76" r="7"/><circle cx="216" cy="58" r="6"/>
+    <circle cx="292" cy="168" r="10"/><circle cx="260" cy="154" r="8"/><circle cx="230" cy="138" r="6"/>
+    <circle cx="128" cy="66" r="8"/><circle cx="104" cy="50" r="6"/><circle cx="160" cy="96" r="7"/>
   </g>
-  <g fill="#e56b93">
-    <circle cx="196" cy="44" r="4"/><circle cx="238" cy="66" r="4"/><circle cx="286" cy="166" r="4"/>
-    <circle cx="256" cy="152" r="3"/><circle cx="128" cy="66" r="3"/>
-  </g>
-  <g fill="#ffffff" opacity=".9">
-    <ellipse cx="70" cy="22" rx="34" ry="7"/><ellipse cx="176" cy="102" rx="30" ry="6"/><ellipse cx="248" cy="158" rx="28" ry="6"/>
-  </g>
+  <g fill="#e56b93"><circle cx="198" cy="44" r="4"/><circle cx="242" cy="66" r="4"/><circle cx="292" cy="168" r="4"/><circle cx="260" cy="154" r="3"/><circle cx="128" cy="66" r="3"/></g>
+  <g fill="#ffffff" opacity=".92"><ellipse cx="70" cy="22" rx="34" ry="7"/><ellipse cx="176" cy="102" rx="30" ry="6"/><ellipse cx="252" cy="160" rx="28" ry="6"/></g>
 </svg>
+
+<svg class="taiji" viewBox="0 0 100 100" aria-hidden="true">
+  <circle cx="50" cy="50" r="47" fill="#fdf6e9"/>
+  <path d="M50 3 a47 47 0 0 1 0 94 a23.5 23.5 0 0 1 0-47 a23.5 23.5 0 0 0 0-47Z" fill="#232a52"/>
+  <circle cx="50" cy="26.5" r="7" fill="#232a52"/>
+  <circle cx="50" cy="73.5" r="7" fill="#fdf6e9"/>
+  <circle cx="50" cy="50" r="47" fill="none" stroke="#ffd98f" stroke-width="2.4"/>
+</svg>
+<div class="taiji-cap">一阳生</div>
 
 <div class="lantern l1"><div class="rope"></div><div class="body">福</div><div class="tassel"></div></div>
 <div class="lantern l2"><div class="rope"></div><div class="body">暖</div><div class="tassel"></div></div>
 
 <svg class="hills" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true">
-  <path d="M0 210 Q240 110 520 180 T1040 160 T1440 200 V360 H0 Z" fill="#1d2750" opacity=".85"/>
-  <path d="M0 280 Q300 200 640 252 T1440 268 V360 H0 Z" fill="#26315f"/>
+  <path d="M0 205 Q240 105 520 176 T1040 156 T1440 196 V360 H0 Z" fill="#1d2750" opacity=".88"/>
+  <path d="M0 282 Q300 202 640 254 T1440 270 V360 H0 Z" fill="#26315f"/>
   <g fill="#141c40">
-    <path d="M90 300 l22-64 22 64 h-14 l18 40 h-52 l18-40 Z"/>
-    <path d="M170 316 l18-52 18 52 h-11 l14 32 h-42 l14-32 Z"/>
-    <path d="M1240 306 l22-66 22 66 h-14 l18 40 h-52 l18-40 Z"/>
-    <path d="M1330 320 l17-50 17 50 h-10 l13 30 h-40 l13-30 Z"/>
+    <path d="M84 302 l22-66 22 66 h-14 l18 40 h-52 l18-40 Z"/>
+    <path d="M164 318 l18-52 18 52 h-11 l14 32 h-42 l14-32 Z"/>
+    <path d="M1176 310 l20-60 20 60 h-12 l16 36 h-48 l16-36 Z"/>
   </g>
-  <g fill="#ffd98f">
-    <rect x="392" y="286" width="10" height="12" rx="2" opacity=".95"/>
-    <rect x="1028" y="278" width="10" height="12" rx="2" opacity=".9"/>
-    <rect x="700" y="300" width="9" height="11" rx="2" opacity=".8"/>
-  </g>
+  <path d="M470 330 Q720 282 970 330" fill="none" stroke="#141c40" stroke-width="13" stroke-linecap="round"/>
+  <g stroke="#141c40" stroke-width="6"><path d="M560 316 v26 M720 306 v34 M880 316 v26"/></g>
+  <g fill="#ffd98f"><rect x="386" y="284" width="10" height="12" rx="2"/><rect x="694" y="300" width="9" height="11" rx="2" opacity=".85"/></g>
 </svg>
+
+<div class="house">
+  <div class="smoke" style="position:absolute;left:70%;top:-6px;"><i></i><i></i><i></i></div>
+  <svg viewBox="0 0 230 170" aria-hidden="true">
+    <rect x="158" y="18" width="18" height="42" fill="#3a2c34"/>
+    <path d="M8 74 L115 22 L222 74 L206 88 L115 42 L24 88 Z" fill="#232a52"/>
+    <path d="M8 74 L115 22 L222 74 L214 80 L115 32 L16 80 Z" fill="#ffffff"/>
+    <rect x="38" y="84" width="154" height="78" fill="#4a3540"/>
+    <rect x="38" y="84" width="154" height="10" fill="#5d4350"/>
+    <g>
+      <rect x="58" y="104" width="46" height="46" rx="3" fill="#ffcf87"/>
+      <path d="M58 127 H104 M81 104 V150" stroke="#8a4a1f" stroke-width="4"/>
+      <circle cx="81" cy="127" r="13" fill="none" stroke="#c63d22" stroke-width="3"/>
+      <text x="81" y="133" text-anchor="middle" font-size="15" font-weight="700" fill="#c63d22">福</text>
+    </g>
+    <rect x="132" y="100" width="38" height="62" rx="3" fill="#6b3a2a"/>
+    <circle cx="162" cy="132" r="3.4" fill="#ffd98f"/>
+    <rect x="126" y="96" width="50" height="7" rx="3" fill="#ffffff"/>
+    <ellipse cx="115" cy="166" rx="104" ry="8" fill="#ffffff" opacity=".9"/>
+  </svg>
+</div>
+
 <div class="ground"></div>
 <canvas id="snow"></canvas>
 
@@ -131,13 +219,24 @@
     <h1>冬至</h1>
     <div class="sub">冬至大如年 · 人间小团圆</div>
     <p class="poem">今夜是<b>一年里最长的夜</b>，也是白昼重新变长的开始。<br>
-    愿你有热乎的饭、暖和的屋，和惦记你的人。<br>
-    天寒地冻，<b>心里有光</b>，日子就一天天暖起来。</p>
+    北方吃饺子，南方吃汤圆，<b>惦记的人</b>都在心里。<br>
+    天寒地冻，心里有光，日子就一天天暖起来。</p>
   </div>
 
   <div class="stage">
     <div class="bless" id="bless">冬至安康</div>
-    <div class="steam"><i></i><i></i><i></i></div>
+    <svg class="snowman" viewBox="0 0 100 130" aria-hidden="true">
+      <ellipse cx="50" cy="122" rx="36" ry="7" fill="rgba(90,110,180,.3)"/>
+      <circle cx="50" cy="94" r="30" fill="#ffffff"/><circle cx="50" cy="48" r="21" fill="#ffffff"/>
+      <circle cx="43" cy="45" r="2.6" fill="#333"/><circle cx="57" cy="45" r="2.6" fill="#333"/>
+      <path d="M50 49 l15 3 l-15 4Z" fill="#f27d2e"/>
+      <circle cx="37" cy="53" r="4.6" fill="#ffb3c8" opacity=".8"/><circle cx="63" cy="53" r="4.6" fill="#ffb3c8" opacity=".8"/>
+      <path d="M32 64 q18 9 36 0 l-3 11 q-15 6-30 0Z" fill="#c63d22"/>
+      <rect x="58" y="70" width="9" height="20" rx="4" fill="#c63d22" transform="rotate(12 62 80)"/>
+      <circle cx="50" cy="88" r="3" fill="#c63d22"/><circle cx="50" cy="101" r="3" fill="#c63d22"/>
+      <path d="M24 84 L4 66 M76 84 L96 62" stroke="#7a4a2b" stroke-width="4.4" stroke-linecap="round"/>
+    </svg>
+    <div class="steam" id="steam"><i></i><i></i><i></i></div>
     <div class="bowl" id="bowl" role="button" aria-label="点一点，送一句祝福">
       <svg viewBox="0 0 320 190">
         <ellipse cx="160" cy="172" rx="104" ry="12" fill="rgba(90,110,180,.28)"/>
@@ -179,11 +278,36 @@
   </div>
 </main>
 
-<a class="back" href="./">回圣诞树</a>
+<div class="jiujiu" id="jiujiu" role="button" aria-label="九九消寒图，点一点填一瓣梅花">
+  <div class="t">九九消寒</div>
+  <div class="grid" id="jjGrid"></div>
+  <div class="n" id="jjText">点一点，画梅花</div>
+</div>
+
+<svg class="props" viewBox="0 0 190 160" aria-hidden="true">
+  <ellipse cx="95" cy="150" rx="82" ry="9" fill="rgba(90,110,180,.3)"/>
+  <g>
+    <path d="M18 96 h86 l-7 34 a10 10 0 0 1-10 8 H35 a10 10 0 0 1-10-8Z" fill="#c99a5e"/>
+    <path d="M14 74 h94 l-4 22 H18Z" fill="#dbb277"/>
+    <path d="M20 52 h82 l-4 22 H24Z" fill="#c99a5e"/>
+    <ellipse cx="61" cy="50" rx="42" ry="9" fill="#e8c98f"/>
+    <g stroke="#a97c42" stroke-width="3"><path d="M24 84 h74 M30 112 h62 M28 62 h66"/></g>
+    <g fill="#fff6df" stroke="#e3c491"><path d="M38 48 q10-13 22-4 q-3 8-12 8 q-9 0-10-4Z"/><path d="M66 48 q10-13 22-4 q-3 8-12 8 q-9 0-10-4Z"/></g>
+  </g>
+  <g>
+    <path d="M132 78 q26-8 34 14 q7 20-4 40 q-4 8-14 8 h-16 q-10 0-14-8 q-11-20-4-40 q4-10 18-14Z" fill="#7a4a34"/>
+    <ellipse cx="140" cy="76" rx="17" ry="6" fill="#5d3826"/>
+    <rect x="126" y="66" width="28" height="9" rx="4" fill="#c63d22"/>
+    <circle cx="140" cy="110" r="16" fill="#fdf0d0"/>
+    <text x="140" y="117" text-anchor="middle" font-size="17" font-weight="700" fill="#8a4a1f">酒</text>
+  </g>
+  <g fill="#c63d22"><circle cx="112" cy="140" r="7"/><circle cx="126" cy="146" r="6"/><circle cx="100" cy="147" r="6"/></g>
+  <g fill="#7fae5a"><ellipse cx="114" cy="132" rx="7" ry="3.4" transform="rotate(-24 114 132)"/></g>
+</svg>
+
 <div class="date" id="date"></div>
 
 <script>
-  // 星星
   const stars = document.getElementById('stars');
   for (let i = 0; i < 90; i++) {
     const s = document.createElement('i');
@@ -191,12 +315,11 @@
     s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*52}%;width:${size}px;height:${size}px;animation-delay:${-Math.random()*2.6}s`;
     stars.appendChild(s);
   }
-  // 雪
   const cv = document.getElementById('snow'), ctx = cv.getContext('2d');
   let W, H, flakes = [];
   function resize() {
     W = cv.width = innerWidth; H = cv.height = innerHeight;
-    flakes = Array.from({length: Math.min(170, W/6)}, () => ({
+    flakes = Array.from({length: Math.min(180, W/6)}, () => ({
       x: Math.random()*W, y: Math.random()*H, r: Math.random()*2.6+0.8,
       v: Math.random()*0.9+0.45, sway: Math.random()*1.4+0.4, ph: Math.random()*6.28
     }));
@@ -211,39 +334,71 @@
     }
     requestAnimationFrame(draw);
   })(0);
-  // 饺子 / 汤圆切换
+
   const fd = document.getElementById('foodDumpling'), ft = document.getElementById('foodTangyuan');
   const bd = document.getElementById('btnDumpling'), bt = document.getElementById('btnTangyuan');
-  const hint = document.getElementById('hint');
-  function pick(tangyuan) {
+  const hint = document.getElementById('hint'), bowl = document.getElementById('bowl');
+  const steam = document.getElementById('steam'), bless = document.getElementById('bless');
+  let blessTimer;
+  function showBless(text) {
+    bless.textContent = text;
+    bless.classList.add('show');
+    clearTimeout(blessTimer);
+    blessTimer = setTimeout(() => bless.classList.remove('show'), 2400);
+  }
+  function burst(x, y, marks) {
+    for (let i = 0; i < 12; i++) {
+      const h = document.createElement('div');
+      h.className = 'heart'; h.textContent = marks[i % marks.length];
+      h.style.left = (x + (Math.random()*90-45)) + 'px';
+      h.style.top = (y - 8) + 'px';
+      h.style.color = ['#ffffff','#ffd98f','#f6a8c1','#ffb35c'][i % 4];
+      h.style.setProperty('--dx', (Math.random()*150-75) + 'px');
+      h.style.setProperty('--rot', (Math.random()*80-40) + 'deg');
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 1950);
+    }
+  }
+  function serve(tangyuan, ev) {
     fd.style.display = tangyuan ? 'none' : '';
     ft.style.display = tangyuan ? '' : 'none';
     bd.classList.toggle('on', !tangyuan); bt.classList.toggle('on', tangyuan);
     hint.textContent = tangyuan ? '点一点这碗汤圆' : '点一点这碗饺子';
+    const food = tangyuan ? ft : fd;
+    food.classList.remove('serving'); void food.getBoundingClientRect();
+    food.querySelectorAll('path,circle').forEach((el, i) => el.style.animationDelay = (i * 0.07) + 's');
+    food.classList.add('serving');
+    bowl.classList.remove('wiggle'); void bowl.getBoundingClientRect(); bowl.classList.add('wiggle');
+    steam.classList.add('burst'); setTimeout(() => steam.classList.remove('burst'), 900);
+    showBless(tangyuan ? '汤圆滚滚，团团圆圆' : '饺子下锅，热气腾腾');
+    const r = bowl.getBoundingClientRect();
+    burst(ev && ev.clientX ? ev.clientX : r.left + r.width/2, r.top + 26, tangyuan ? ['○','✦','♥'] : ['❄','✦','♥']);
   }
-  bd.onclick = () => pick(false);
-  bt.onclick = () => pick(true);
-  // 点碗送祝福
+  bd.onclick = e => serve(false, e);
+  bt.onclick = e => serve(true, e);
+
   const words = ['冬至安康','吃饱穿暖','好运连连','岁岁平安','心想事成','团团圆圆','万事胜意','平安喜乐','日子一天天暖起来'];
-  let wi = 0, timer;
-  const bless = document.getElementById('bless'), bowl = document.getElementById('bowl');
+  let wi = 0;
   bowl.addEventListener('click', e => {
-    bless.textContent = words[wi++ % words.length];
-    bless.classList.add('show');
-    clearTimeout(timer); timer = setTimeout(() => bless.classList.remove('show'), 2400);
-    for (let i = 0; i < 9; i++) {
-      const h = document.createElement('div');
-      h.className = 'heart'; h.textContent = ['❄','✦','♥'][i % 3];
-      h.style.left = (e.clientX + (Math.random()*70-35)) + 'px';
-      h.style.top = (e.clientY - 10) + 'px';
-      h.style.color = ['#ffffff','#ffd98f','#f6a8c1'][i % 3];
-      h.style.setProperty('--dx', (Math.random()*130-65) + 'px');
-      h.style.setProperty('--rot', (Math.random()*70-35) + 'deg');
-      document.body.appendChild(h);
-      setTimeout(() => h.remove(), 1950);
-    }
+    showBless(words[wi++ % words.length]);
+    bowl.classList.remove('wiggle'); void bowl.getBoundingClientRect(); bowl.classList.add('wiggle');
+    burst(e.clientX, e.clientY, ['❄','✦','♥']);
   });
-  // 日期
+
+  // 九九消寒图
+  const jjGrid = document.getElementById('jjGrid'), jjText = document.getElementById('jjText');
+  let jjCount = 0;
+  for (let i = 0; i < 81; i++) jjGrid.appendChild(document.createElement('i'));
+  document.getElementById('jiujiu').addEventListener('click', () => {
+    if (jjCount >= 81) {
+      jjGrid.querySelectorAll('i').forEach(el => el.classList.remove('fill'));
+      jjCount = 0; jjText.textContent = '点一点，画梅花'; return;
+    }
+    jjGrid.children[jjCount++].classList.add('fill');
+    jjText.textContent = jjCount >= 81 ? '梅花开满，春天来啦' : '已画 ' + jjCount + ' 瓣 · 共八十一瓣';
+    if (jjCount === 81) showBless('九九消寒，春回大地');
+  });
+
   const cnNum = ['零','一','二','三','四','五','六','七','八','九'];
   const cnYear = y => String(y).split('').map(d => cnNum[+d]).join('');
   const cnMD = n => n < 10 ? cnNum[n] : (n < 20 ? '十' + (n%10 ? cnNum[n%10] : '') : cnNum[Math.floor(n/10)] + '十' + (n%10 ? cnNum[n%10] : ''));

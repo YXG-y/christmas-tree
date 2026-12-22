@@ -681,9 +681,22 @@
       .twinkle { animation: twinkle 1.8s ease-in-out infinite; }
       @keyframes twinkle { 0%,100%{opacity:.35} 50%{opacity:1} }
       @media (max-width: 640px){ .animal-rabbit{width:64px} .animal-sleigh{width:150px} }
+      /* ---------- 页面选择 ---------- */
+      .page-nav{position:fixed;top:14px;left:14px;z-index:60;display:flex;gap:4px;padding:4px;border-radius:999px;
+        background:rgba(20,8,26,.55);border:1px solid rgba(255,190,220,.35);backdrop-filter:blur(8px);
+        box-shadow:0 8px 24px rgba(0,0,0,.35);font-family:"PingFang SC","Microsoft YaHei",sans-serif;}
+      .page-nav a{color:#ffe9f4;text-decoration:none;font-size:14px;letter-spacing:.18em;text-indent:.18em;
+        padding:7px 16px;border-radius:999px;transition:all .25s;}
+      .page-nav a:hover{background:rgba(255,190,220,.18);}
+      .page-nav a.on{background:linear-gradient(180deg,#ff8fbf,#e5488c);color:#fff8fb;font-weight:700;
+        box-shadow:0 4px 14px rgba(229,72,140,.5);}
 </style>
   </head>
   <body>
+    <nav class="page-nav">
+      <a href="./" class="on">圣诞树</a>
+      <a href="dongzhi.html">冬至</a>
+    </nav>
     <canvas id="scene" role="img" aria-label="一棵蓬松的粉白粒子圣诞树，亮粉色光带螺旋缠绕，树顶是一颗粉色爱心，树上挂着可以点开的礼物盒"></canvas>
     <div class="scrim"></div>
     <div id="rain" aria-hidden="true"></div>
