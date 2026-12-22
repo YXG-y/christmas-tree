@@ -59,16 +59,6 @@
     animation:smokeUp 4.4s ease-out infinite;}
   .smoke i:nth-child(2){animation-delay:-1.5s;} .smoke i:nth-child(3){animation-delay:-3s;}
   @keyframes smokeUp{0%{transform:translate(0,0) scale(.6);opacity:0}35%{opacity:.8}100%{transform:translate(26px,-74px) scale(1.9);opacity:0}}
-  /* 九九消寒图 */
-  .jiujiu{position:absolute;left:16px;bottom:16px;z-index:20;width:118px;padding:10px 10px 8px;border-radius:14px;
-    background:rgba(253,246,230,.92);box-shadow:0 12px 30px rgba(6,8,30,.45);cursor:pointer;text-align:center;}
-  .jiujiu .t{font-size:13px;font-weight:700;letter-spacing:.34em;text-indent:.34em;color:#8a4a1f;}
-  .jiujiu .grid{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;margin:8px 2px 6px;}
-  .jiujiu .grid i{aspect-ratio:1;border-radius:50%;border:1.4px solid #d8a7b8;background:#fff;}
-  .jiujiu .grid i.fill{background:radial-gradient(circle at 40% 35%,#ff9eb8,#e56b93);border-color:#e56b93;
-    animation:pop .35s cubic-bezier(.2,1.6,.4,1);}
-  @keyframes pop{0%{transform:scale(.3)}100%{transform:scale(1)}}
-  .jiujiu .n{font-size:11px;letter-spacing:.14em;color:#a06a3a;}
   /* 蒸笼酒坛 */
   .props{position:absolute;right:16px;bottom:14px;z-index:6;width:min(30vw,170px);pointer-events:none;}
   /* 主文案 */
@@ -166,10 +156,67 @@
   @keyframes waveArm{from{transform:rotate(-7deg)}to{transform:rotate(17deg)}}
   .window-person{animation:personWalk 7s ease-in-out infinite alternate;}
   @keyframes personWalk{from{transform:translateX(0)}to{transform:translateX(20px)}}
+
+  /* opening: 开场氛围 */
+  .nav{z-index:60;}
+  .vignette{position:fixed;inset:0;z-index:9;pointer-events:none;
+    background:radial-gradient(ellipse 88% 76% at 50% 44%,transparent 52%,rgba(4,6,22,.55) 100%),
+               linear-gradient(0deg,rgba(4,6,22,.35),transparent 30%);}
+  .fog{position:fixed;left:-30%;width:160%;height:120px;z-index:8;pointer-events:none;filter:blur(26px);
+    background:radial-gradient(ellipse at 50% 50%,rgba(220,232,255,.20),transparent 70%);}
+  .fog.f1{bottom:16vh;animation:fogDrift 26s ease-in-out infinite alternate;}
+  .fog.f2{bottom:34vh;height:90px;opacity:.7;animation:fogDrift 34s ease-in-out infinite alternate-reverse;}
+  @keyframes fogDrift{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+  .warm-glow{position:fixed;left:50%;bottom:6vh;transform:translateX(-50%);width:min(88vw,720px);height:340px;z-index:2;
+    pointer-events:none;background:radial-gradient(ellipse at 50% 72%,rgba(255,176,92,.30),rgba(255,140,70,.10) 55%,transparent 72%);
+    animation:glowPulse 4.6s ease-in-out infinite alternate;}
+  @keyframes glowPulse{from{opacity:.75;transform:translateX(-50%) scale(.97)}to{opacity:1;transform:translateX(-50%) scale(1.04)}}
+  .opening{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:radial-gradient(ellipse 70% 58% at 50% 46%,rgba(38,44,92,.30),rgba(5,7,26,.78) 78%);
+    backdrop-filter:blur(2.5px);transition:opacity 1.15s ease,visibility 1.15s;cursor:pointer;text-align:center;padding:20px;}
+  .opening.gone{opacity:0;visibility:hidden;pointer-events:none;}
+  .opening .o-seal{padding:4px 16px;border:1.5px solid rgba(255,205,140,.8);border-radius:999px;color:#ffd9a0;
+    font-size:13px;letter-spacing:.5em;text-indent:.5em;background:rgba(16,20,50,.45);}
+  .opening h2{margin:16px 0 4px;font-size:clamp(44px,11vw,76px);letter-spacing:.22em;text-indent:.22em;font-weight:800;
+    background:linear-gradient(180deg,#fff8e6,#ffd98f 68%,#f2b45c);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 6px 24px rgba(255,190,90,.35));}
+  .opening .o-sub{font-size:15px;letter-spacing:.34em;text-indent:.34em;color:#ffeecb;margin-bottom:8px;}
+  .steamer{position:relative;width:min(66vw,320px);animation:steamerBob 3.2s ease-in-out infinite;}
+  @keyframes steamerBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  .steamer svg{width:100%;display:block;filter:drop-shadow(0 22px 34px rgba(0,0,0,.5));}
+  .steamer .lid{transform-box:fill-box;transform-origin:12% 88%;transition:transform 1.05s cubic-bezier(.25,1.35,.4,1);}
+  .opening.open .steamer{animation:none;}
+  .opening.open .lid{transform:translate(-58px,-118px) rotate(-38deg);}
+  .steamer .inside{opacity:0;transition:opacity .7s .25s;}
+  .opening.open .inside{opacity:1;}
+  .o-steam{position:absolute;left:50%;top:-38px;transform:translateX(-50%);display:flex;gap:30px;pointer-events:none;}
+  .o-steam i{width:11px;height:64px;border-radius:50%;filter:blur(5px);
+    background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.85),rgba(255,255,255,0));
+    animation:rise 2.7s ease-in-out infinite;}
+  .o-steam i:nth-child(2){animation-delay:-.9s;height:80px;} .o-steam i:nth-child(3){animation-delay:-1.8s;}
+  .opening.open .o-steam{transform:translateX(-50%) scale(1.9);transition:transform .9s;}
+  .o-hint{margin-top:20px;font-size:16px;letter-spacing:.34em;text-indent:.34em;color:#ffe9c4;
+    animation:hintPulse 1.9s ease-in-out infinite;text-shadow:0 2px 14px rgba(0,0,0,.7);}
+  @keyframes hintPulse{0%,100%{opacity:.62;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
+  .flash{position:fixed;inset:0;z-index:45;pointer-events:none;opacity:0;
+    background:radial-gradient(circle at 50% 52%,rgba(255,236,190,.98),rgba(255,190,110,.55) 42%,transparent 72%);}
+  .flash.go{animation:flashGo 1.15s ease-out forwards;}
+  @keyframes flashGo{0%{opacity:0}16%{opacity:1}100%{opacity:0}}
+  body:not(.opened) .wrap{opacity:.0;transform:translateY(26px) scale(.985);}
+  .wrap{transition:opacity 1.2s ease .25s,transform 1.2s ease .25s;}
+  .rain-word{position:fixed;top:-8vh;z-index:10;pointer-events:none;white-space:nowrap;
+    letter-spacing:.34em;color:rgba(255,238,203,.88);text-shadow:0 0 14px rgba(255,190,90,.65);
+    animation:rainFall linear forwards;}
+  @keyframes rainFall{0%{transform:translate(0,0) rotate(-3deg);opacity:0}9%{opacity:.95}
+    86%{opacity:.9}100%{transform:translate(-46px,116vh) rotate(3deg);opacity:0}}
+  .music-btn{position:fixed;top:14px;right:14px;z-index:60;appearance:none;cursor:pointer;
+    border:1px solid rgba(255,215,160,.4);background:rgba(12,16,40,.55);color:#ffe9c4;
+    padding:8px 16px;border-radius:999px;font-size:13.5px;letter-spacing:.22em;text-indent:.22em;
+    backdrop-filter:blur(8px);font-family:inherit;opacity:0;pointer-events:none;transition:opacity .8s;}
+  body.opened .music-btn{opacity:1;pointer-events:auto;}
   @media (max-width:640px){
     .taiji{width:52px;height:52px;top:16%;left:5%;} .taiji-cap{top:calc(16% + 57px);left:5%;width:52px;font-size:11px;}
     .house{display:none;} .snowman{display:none;}
-    .jiujiu{width:96px;bottom:12px;left:12px;}
     .props{width:104px;right:10px;bottom:10px;}
     .lantern.l1{left:4%;} .lantern.l2{right:4%;}
     .date{display:none;} .tanghulu{display:none;} .skater{width:46px;} .cat{display:none;} .pinwheel{display:none;}
@@ -311,6 +358,57 @@
   <text x="40" y="97" text-anchor="middle" font-size="13" font-weight="700" fill="#ffe9b8">甜</text>
 </svg>
 
+
+<div class="warm-glow"></div>
+<div class="fog f1"></div><div class="fog f2"></div>
+<div class="vignette"></div>
+<button class="music-btn" id="musicBtn">音乐关</button>
+<div class="opening" id="opening" role="button" aria-label="点击蒸笼打开冬至">
+  <span class="o-seal">冬至</span>
+  <h2>冬至</h2>
+  <div class="o-sub">冬至大如年 · 人间小团圆</div>
+  <div class="steamer">
+    <div class="o-steam"><i></i><i></i><i></i></div>
+    <svg viewBox="0 0 340 250" aria-hidden="true">
+      <ellipse cx="170" cy="232" rx="132" ry="13" fill="rgba(0,0,0,.4)"/>
+      <g class="inside">
+        <ellipse cx="170" cy="112" rx="118" ry="24" fill="#ffe9b8"/>
+        <ellipse cx="170" cy="112" rx="118" ry="24" fill="url(#glowGrad)"/>
+        <defs><radialGradient id="glowGrad"><stop offset="0%" stop-color="#fff6d8"/><stop offset="100%" stop-color="#ffb35c" stop-opacity=".25"/></radialGradient></defs>
+        <g fill="#fff6df" stroke="#e3c491" stroke-width="2.2">
+          <path d="M84 110 q18-24 40-7 q-5 14-21 14 q-17 0-19-7Z"/>
+          <path d="M138 100 q18-24 40-7 q-5 14-21 14 q-17 0-19-7Z"/>
+          <path d="M192 100 q18-24 40-7 q-5 14-21 14 q-17 0-19-7Z"/>
+          <path d="M112 124 q18-22 38-6 q-5 13-20 13 q-16 0-18-7Z"/>
+          <path d="M168 124 q18-22 38-6 q-5 13-20 13 q-16 0-18-7Z"/>
+        </g>
+      </g>
+      <path d="M42 118 h256 l-10 52 a14 14 0 0 1-14 11 H66 a14 14 0 0 1-14-11Z" fill="#c99a5e"/>
+      <path d="M36 168 h268 l-8 42 a14 14 0 0 1-14 11 H58 a14 14 0 0 1-14-11Z" fill="#dbb277"/>
+      <g stroke="#a97c42" stroke-width="4"><path d="M50 144 h240 M48 194 h244"/></g>
+      <g stroke="#b8894e" stroke-width="3" opacity=".8">
+        <path d="M86 122 v52 M130 122 v54 M174 122 v54 M218 122 v54 M258 122 v50"/>
+      </g>
+      <circle cx="170" cy="196" r="17" fill="#c63d22"/>
+      <text x="170" y="203" text-anchor="middle" font-size="18" font-weight="700" fill="#ffe9b8">福</text>
+      <g class="lid">
+        <path d="M34 118 Q170 8 306 118 Q170 92 34 118Z" fill="#e0ba7e"/>
+        <path d="M34 118 Q170 8 306 118 L292 118 Q170 30 48 118Z" fill="#c99a5e"/>
+        <g stroke="#a97c42" stroke-width="3.4" fill="none" opacity=".85">
+          <path d="M76 102 Q170 34 264 102"/><path d="M112 88 Q170 46 228 88"/>
+        </g>
+        <ellipse cx="170" cy="52" rx="72" ry="13" fill="#ffffff" opacity=".92"/>
+        <circle cx="170" cy="40" r="13" fill="#8a5a34"/>
+        <circle cx="170" cy="40" r="13" fill="none" stroke="#6b4226" stroke-width="3"/>
+        <path d="M170 53 l-16 30 M170 53 l16 30" stroke="#c63d22" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="152" cy="88" r="6" fill="#c63d22"/><circle cx="188" cy="88" r="6" fill="#c63d22"/>
+      </g>
+    </svg>
+  </div>
+  <div class="o-hint">点击蒸笼 · 打开冬至</div>
+</div>
+<div class="flash" id="flash"></div>
+
 <main class="wrap">
   <div>
     <span class="seal">冬至</span>
@@ -396,12 +494,6 @@
     </div>
   </div>
 </main>
-
-<div class="jiujiu" id="jiujiu" role="button" aria-label="九九消寒图，点一点填一瓣梅花">
-  <div class="t">九九消寒</div>
-  <div class="grid" id="jjGrid"></div>
-  <div class="n" id="jjText">点一点，画梅花</div>
-</div>
 
 <svg class="props" viewBox="0 0 190 160" aria-hidden="true">
   <ellipse cx="95" cy="150" rx="82" ry="9" fill="rgba(90,110,180,.3)"/>
@@ -504,21 +596,6 @@
     burst(e.clientX, e.clientY, ['❄','✦','♥']);
   });
 
-  // 九九消寒图
-  const jjGrid = document.getElementById('jjGrid'), jjText = document.getElementById('jjText');
-  let jjCount = 0;
-  for (let i = 0; i < 81; i++) jjGrid.appendChild(document.createElement('i'));
-  document.getElementById('jiujiu').addEventListener('click', () => {
-    if (jjCount >= 81) {
-      jjGrid.querySelectorAll('i').forEach(el => el.classList.remove('fill'));
-      jjCount = 0; jjText.textContent = '点一点，画梅花'; return;
-    }
-    jjGrid.children[jjCount++].classList.add('fill');
-    jjText.textContent = jjCount >= 81 ? '梅花开满，春天来啦' : '已画 ' + jjCount + ' 瓣 · 共八十一瓣';
-    if (jjCount === 81) showBless('九九消寒，春回大地');
-  });
-
-
   // lively: 彩灯串
   const sl = document.getElementById('stringLights');
   const bulbColors = ['#ff8fbf','#ffd98f','#8fd0ff','#a8e063','#ffb35c','#f6a8c1'];
@@ -603,8 +680,81 @@
   setInterval(() => firework(innerWidth*(0.18+Math.random()*0.64), innerHeight*(0.14+Math.random()*0.26)), 4200);
   setTimeout(() => firework(innerWidth*0.72, innerHeight*0.2), 900);
   document.body.addEventListener('click', e => {
-    if (e.target.closest('button,.nav,.jiujiu,.bowl,a')) return;
+    if (e.target.closest('button,.nav,.bowl,a')) return;
     firework(e.clientX, e.clientY);
+  });
+
+
+  // opening: 点击蒸笼打开 + 音乐 + 祝福雨
+  let audioCtx = null, musicOn = false, musicTimer = null;
+  const melody = [659.25,783.99,880,783.99,659.25,587.33,523.25,587.33,
+                  659.25,587.33,523.25,440,523.25,587.33,659.25,0,
+                  659.25,783.99,880,1046.5,880,783.99,659.25,587.33,
+                  523.25,587.33,659.25,587.33,523.25,0,0,0];
+  function playNote(freq, t) {
+    if (!freq) return;
+    const o = audioCtx.createOscillator(), o2 = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = 'sine'; o.frequency.value = freq;
+    o2.type = 'sine'; o2.frequency.value = freq * 2;
+    const g2 = audioCtx.createGain(); g2.gain.value = 0.16;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.20, t + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 1.35);
+    o.connect(g); o2.connect(g2); g2.connect(g); g.connect(audioCtx.destination);
+    o.start(t); o2.start(t); o.stop(t + 1.45); o2.stop(t + 1.45);
+  }
+  function playMelody() {
+    if (!musicOn || !audioCtx) return;
+    const start = audioCtx.currentTime + 0.06, step = 0.46;
+    melody.forEach((f, i) => playNote(f, start + i * step));
+    musicTimer = setTimeout(playMelody, melody.length * step * 1000 + 900);
+  }
+  const musicBtn = document.getElementById('musicBtn');
+  function setMusic(on) {
+    musicOn = on;
+    musicBtn.textContent = on ? '音乐关' : '音乐开';
+    clearTimeout(musicTimer);
+    if (on) {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      audioCtx.resume(); playMelody();
+    }
+  }
+  musicBtn.onclick = e => { e.stopPropagation(); setMusic(!musicOn); };
+  const rainWords = ['平安喜乐','心想事成','冬至安康','岁岁平安','万事胜意','团团圆圆','好运连连','吃饱穿暖'];
+  let rainTimer = null;
+  function startRain() {
+    if (rainTimer) return;
+    const drop = () => {
+      const w = document.createElement('div');
+      w.className = 'rain-word';
+      w.textContent = rainWords[Math.floor(Math.random() * rainWords.length)];
+      w.style.left = (Math.random() * 88 + 3) + 'vw';
+      w.style.fontSize = (13 + Math.random() * 8) + 'px';
+      w.style.animationDuration = (8.5 + Math.random() * 6) + 's';
+      document.body.appendChild(w);
+      setTimeout(() => w.remove(), 15500);
+    };
+    drop(); drop(); drop();
+    rainTimer = setInterval(drop, 1150);
+  }
+  const opening = document.getElementById('opening');
+  let opened = false;
+  opening.addEventListener('click', e => {
+    if (opened) return; opened = true;
+    opening.classList.add('open');
+    document.getElementById('flash').classList.add('go');
+    burst(e.clientX, e.clientY, ['✦','♥','❄','✿']);
+    firework(innerWidth * 0.3, innerHeight * 0.26);
+    setTimeout(() => firework(innerWidth * 0.7, innerHeight * 0.2), 320);
+    setTimeout(() => firework(innerWidth * 0.5, innerHeight * 0.34), 640);
+    setMusic(true);
+    startRain();
+    setTimeout(() => {
+      opening.classList.add('gone');
+      document.body.classList.add('opened');
+      showBless('冬至安康，团团圆圆');
+    }, 1050);
   });
 
   const cnNum = ['零','一','二','三','四','五','六','七','八','九'];
