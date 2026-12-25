@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>元旦快乐</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;overflow:hidden;font-family:"PingFang SC","Microsoft YaHei",sans-serif;color:#fff;background:radial-gradient(1000px 600px at 50% 110%,#5b2a86,transparent),linear-gradient(#0b1026,#1b1140 55%,#3a1454)}
+#sky{position:fixed;inset:0}
+.nav{position:fixed;left:14px;top:14px;z-index:5;display:flex;gap:8px}
+.nav a{color:#fff;text-decoration:none;padding:7px 12px;border:1px solid #ffffff55;border-radius:999px;background:#ffffff18;backdrop-filter:blur(6px);font-size:14px}
+.nav .on{background:#ffd166;color:#5a2b00;border-color:#ffd166;font-weight:700}
+.wrap{position:relative;z-index:3;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+#open{cursor:pointer;border:0;border-radius:24px;padding:28px 34px;background:linear-gradient(145deg,#ff5d8f,#ff9e57);color:#fff;font-size:22px;font-weight:800;box-shadow:0 18px 50px #ff5d8f66;animation:bob 1.6s ease-in-out infinite}
+#open small{display:block;margin-top:8px;font-size:14px;font-weight:500;opacity:.92}
+@keyframes bob{50%{transform:translateY(-8px) scale(1.02)}}
+#main{display:none}
+h1{margin:0;font-size:clamp(52px,12vw,110px);letter-spacing:.08em;text-shadow:0 0 28px #ffd166aa}
+.sub{font-size:clamp(17px,3.4vw,24px);line-height:1.8}
+.count{margin-top:18px;padding:12px 20px;border-radius:16px;background:#ffffff1c;border:1px solid #ffffff44;font-size:18px}
+.count b{color:#ffd166;font-size:26px}
+.lanterns{font-size:34px;letter-spacing:18px;animation:sway 2.4s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(2deg) translateY(-5px)}}
+.rain{position:fixed;top:-40px;z-index:2;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(115vh) rotate(24deg);opacity:.15}}
+#clock{position:fixed;bottom:16px;left:0;right:0;text-align:center;z-index:4;opacity:.9}
+</style></head><body>
+<canvas id="sky"></canvas>
+<nav class="nav"><a href="./">圣诞树</a><a href="dongzhi.html">冬至</a><a href="yuandan.html" class="on">元旦</a></nav>
+<div class="wrap">
+  <button id="open">🎆 点开新年烟花<small>2027，马上就来</small></button>
+  <div id="main">
+    <div class="lanterns">🏮🏮🏮</div>
+    <h1>元旦快乐</h1>
+    <p class="sub">新的一年，愿你想要的都慢慢实现<br>身体健康，工作顺顺利利，好运常伴 ✨</p>
+    <div class="count" id="count"></div>
+  </div>
+</div>
+<div id="clock"></div>
+<script>
+const c=document.getElementById('sky'),x=c.getContext('2d');let W,H,parts=[],rockets=[];
+function size(){W=c.width=innerWidth;H=c.height=innerHeight}addEventListener('resize',size);size();
+const colors=['#ffd166','#ff5d8f','#7bf1a8','#6ecbff','#c792ff','#fff3b0'];
+function launch(){rockets.push({x:Math.random()*W,y:H,vy:-(9+Math.random()*4),c:colors[Math.random()*colors.length|0]})}
+function boom(r){for(let i=0;i<90;i++){const a=Math.random()*Math.PI*2,s=1+Math.random()*5;parts.push({x:r.x,y:r.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:70+Math.random()*40,c:r.c})}}
+function tick(){x.fillStyle='rgba(11,16,38,.22)';x.fillRect(0,0,W,H);
+ rockets=rockets.filter(r=>{r.y+=r.vy;x.fillStyle=r.c;x.beginPath();x.arc(r.x,r.y,3,0,7);x.fill();if(r.vy>-2||r.y<H*.25){boom(r);return false}r.vy+=.12;return true});
+ parts=parts.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.life--;x.globalAlpha=Math.max(p.life/90,0);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,2.2,0,7);x.fill();return p.life>0});
+ x.globalAlpha=1;requestAnimationFrame(tick)}tick();
+const words=['元旦快乐','好运','健康','顺利','发财','平安','心想事成','🎉','🧧','✨'];
+function rain(){const e=document.createElement('div');e.className='rain';e.textContent=words[Math.random()*words.length|0];e.style.left=Math.random()*96+'vw';e.style.fontSize=(15+Math.random()*18)+'px';e.style.animationDuration=(4+Math.random()*4)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),8500)}
+document.getElementById('open').onclick=e=>{e.currentTarget.style.display='none';document.getElementById('main').style.display='block';
+ for(let i=0;i<7;i++)setTimeout(launch,i*220);setInterval(launch,900);setInterval(rain,650);for(let i=0;i<14;i++)setTimeout(rain,i*180)};
+function clock(){const n=new Date();document.getElementById('clock').textContent=n.toLocaleString('zh-CN',{hour12:false});
+ const t=new Date('2027-01-01T00:00:00+08:00'),d=t-n,el=document.getElementById('count');
+ if(d>0){const day=Math.floor(d/864e5),h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60,s=Math.floor(d/1e3)%60;
+ el.innerHTML=`距离 2027 年还有 <b>${day}</b> 天 <b>${h}</b> 小时 <b>${m}</b> 分 <b>${s}</b> 秒`}else el.textContent='2027 已经到啦 🎉'}
+setInterval(clock,1000);clock();
+</script></body></html>
