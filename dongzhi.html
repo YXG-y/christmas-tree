@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>冬至</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html,body { height:100%; overflow:hidden; }
@@ -95,7 +96,7 @@
     transition:all .25s;font-family:inherit;position:relative;overflow:hidden;}
   .switch button:active{transform:scale(.94);}
   .switch button.on{background:linear-gradient(180deg,#ffb35c,#ef6c3a);color:#fff7e8;border-color:transparent;box-shadow:0 6px 20px rgba(240,106,59,.5);}
-  .bless{position:absolute;left:50%;bottom:calc(100% + 56px);transform:translate(-50%,10px);white-space:nowrap;
+  .bless{position:absolute;left:50%;bottom:calc(100% - 2px);max-width:92vw;text-align:center;transform:translate(-50%,10px);white-space:nowrap;
     background:rgba(255,248,232,.97);color:#8a4a1f;font-size:16px;font-weight:600;letter-spacing:.06em;
     padding:10px 20px;border-radius:999px;box-shadow:0 10px 28px rgba(0,0,0,.3);opacity:0;pointer-events:none;
     transition:all .45s cubic-bezier(.2,1.4,.4,1);z-index:10;}
@@ -103,7 +104,7 @@
   .bless::after{content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);border:8px solid transparent;border-top-color:rgba(255,248,232,.97);border-bottom:0;}
   .heart{position:fixed;z-index:25;pointer-events:none;font-size:18px;animation:floatUp 1.9s ease-out forwards;}
   @keyframes floatUp{to{transform:translate(var(--dx),-160px) rotate(var(--rot));opacity:0;}}
-  .date{position:absolute;right:18px;bottom:calc(14px + min(24vw,138px));z-index:5;font-size:12.5px;letter-spacing:.16em;color:rgba(255,238,203,.75);text-shadow:0 1px 8px rgba(8,10,34,.8);}
+  .date{position:absolute;right:18px;bottom:calc(18px + min(24vw,138px));z-index:8;font-size:12.5px;letter-spacing:.16em;color:#fff0d0;background:rgba(10,14,40,.58);border:1px solid rgba(255,215,160,.35);border-radius:999px;padding:5px 12px;backdrop-filter:blur(4px);text-shadow:0 1px 8px rgba(8,10,34,.8);}
 
   /* lively: 充满生机 */
   #fx{position:fixed;inset:0;z-index:11;pointer-events:none;}
@@ -127,7 +128,7 @@
   .wing{transform-box:fill-box;transform-origin:center;animation:flap .55s ease-in-out infinite alternate;}
   @keyframes flap{from{transform:scaleY(.45)}to{transform:scaleY(1.1)}}
   .danmu{position:absolute;left:0;right:0;top:23%;height:120px;z-index:2;overflow:hidden;pointer-events:none;}
-  .danmu span{position:absolute;white-space:nowrap;font-size:14px;letter-spacing:.3em;color:rgba(255,238,203,.66);
+  .danmu span{position:absolute;white-space:nowrap;font-size:14px;letter-spacing:.3em;color:rgba(255,238,203,.42);
     text-shadow:0 0 12px rgba(255,190,90,.5);animation:drift linear infinite;}
   @keyframes drift{from{transform:translateX(105vw)}to{transform:translateX(-40vw)}}
   .petal{position:fixed;top:-24px;z-index:10;pointer-events:none;color:#f6a8c1;font-size:15px;
@@ -363,7 +364,7 @@
 <div class="warm-glow"></div>
 <div class="fog f1"></div><div class="fog f2"></div>
 <div class="vignette"></div>
-<button class="music-btn" id="musicBtn">音乐关</button>
+<button class="music-btn" id="musicBtn" aria-pressed="false">音乐开</button>
 <div class="opening" id="opening" role="button" aria-label="点击蒸笼打开冬至">
   <span class="o-seal">冬至</span>
   <h2>冬至</h2>
@@ -713,31 +714,47 @@
   }
   const musicBtn = document.getElementById('musicBtn');
   function setMusic(on) {
-    musicOn = on;
-    musicBtn.textContent = on ? '音乐关' : '音乐开';
     clearTimeout(musicTimer);
-    if (on) {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      audioCtx.resume(); playMelody();
+    if (!on) {
+      musicOn = false;
+      musicBtn.textContent = '音乐开';
+      musicBtn.setAttribute('aria-pressed', 'false');
+      return;
     }
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    } catch (e) {
+      musicOn = false;
+      musicBtn.textContent = '音乐开';
+      musicBtn.setAttribute('aria-pressed', 'false');
+      return;
+    }
+    musicOn = true;
+    musicBtn.textContent = '音乐关';
+    musicBtn.setAttribute('aria-pressed', 'true');
+    const begin = () => { if (musicOn && audioCtx.state === 'running') playMelody(); };
+    if (audioCtx.state === 'running') begin();
+    else audioCtx.resume().then(begin).catch(() => setMusic(false));
   }
   musicBtn.onclick = e => { e.stopPropagation(); setMusic(!musicOn); };
   const rainWords = ['平安喜乐','心想事成','冬至安康','岁岁平安','万事胜意','团团圆圆','好运连连','吃饱穿暖'];
-  let rainTimer = null;
+  let rainTimer = null, rainLane = 0;
   function startRain() {
     if (rainTimer) return;
     const drop = () => {
       const w = document.createElement('div');
       w.className = 'rain-word';
       w.textContent = rainWords[Math.floor(Math.random() * rainWords.length)];
-      w.style.left = (Math.random() * 88 + 3) + 'vw';
-      w.style.fontSize = (13 + Math.random() * 8) + 'px';
-      w.style.animationDuration = (8.5 + Math.random() * 6) + 's';
+      // 分车道下落，避免祝福词互相重叠
+      rainLane = (rainLane + 2 + Math.floor(Math.random() * 3)) % 6;
+      w.style.left = (3 + rainLane * 15 + Math.random() * 4) + 'vw';
+      w.style.fontSize = (13 + Math.random() * 7) + 'px';
+      w.style.animationDuration = (10 + Math.random() * 5) + 's';
       document.body.appendChild(w);
-      setTimeout(() => w.remove(), 15500);
+      setTimeout(() => w.remove(), 16000);
     };
-    drop(); drop(); drop();
-    rainTimer = setInterval(drop, 1150);
+    drop(); drop();
+    rainTimer = setInterval(drop, 1600);
   }
   const opening = document.getElementById('opening');
   let opened = false;

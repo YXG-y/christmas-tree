@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <link rel="icon" href="data:," />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <title>代码圣诞树</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -937,8 +937,8 @@
 
       function geometry() {
         var mobile = W < 720;
-        var treeH = mobile ? H * 0.46 : H * 0.80;
         var topY = mobile ? H * 0.318 : H * 0.085;
+        var treeH = mobile ? H * 0.46 : Math.min(H * 0.80, Math.max(260, H - topY - 84));
         return {
           mobile: mobile,
           cx: mobile ? W * 0.5 : W * 0.635,
@@ -1622,6 +1622,12 @@
       var Music = (function () {
         var actx = null, master = null, timer = null;
         var playing = false;
+        var onChange = null;
+        function failStart() {
+          playing = false;
+          if (timer) { clearInterval(timer); timer = null; }
+          if (onChange) onChange(false);
+        }
         var BEAT = 0.4; // 每拍秒数
         // [MIDI 音高, 拍数]，0 = 休止；共 64 拍循环
         var MELODY = [
@@ -1688,7 +1694,10 @@
             delay.connect(fb); fb.connect(delay);
             delay.connect(wet); wet.connect(actx.destination);
           }
-          if (actx.state === "suspended") actx.resume();
+          if (actx.state === "suspended") {
+            var resumed = actx.resume();
+            if (resumed && resumed.catch) resumed.catch(failStart);
+          }
           if (!timer) {
             idx = 0; beatCount = 0;
             nextTime = actx.currentTime + 0.12;
@@ -1702,15 +1711,17 @@
         }
 
         function stop() {
-          if (!actx || !master) { playing = false; return; }
+          playing = false;
+          if (timer) { clearInterval(timer); timer = null; }
+          if (!actx || !master) return;
           master.gain.cancelScheduledValues(actx.currentTime);
           master.gain.setTargetAtTime(0, actx.currentTime, 0.25);
-          playing = false;
         }
 
         return {
           start: start,
           stop: stop,
+          setOnChange: function (fn) { onChange = fn; },
           isPlaying: function () { return playing; }
         };
       })();
@@ -1721,6 +1732,7 @@
         musicBtn.classList.toggle("muted", !playing);
         musicBtn.setAttribute("aria-pressed", playing ? "true" : "false");
       }
+      Music.setOnChange(setMusicIcon);
       musicBtn.addEventListener("click", function (e) {
         e.stopPropagation();
         if (Music.isPlaying()) {
@@ -1858,8 +1870,8 @@
         var geo = geometry();
         TREE_GIFTS.forEach(function (g) {
           var R = geo.maxR * Math.pow(g.t, 0.86);
-          g.el.style.left = (geo.cx + g.x * R) + "px";
-          g.el.style.top = (geo.topY + g.t * geo.treeH) + "px";
+          g.el.style.left = Math.min(Math.max(geo.cx + g.x * R, 34), Math.max(34, W - 34)) + "px";
+          g.el.style.top = Math.min(Math.max(geo.topY + g.t * geo.treeH, 44), Math.max(44, H - 52)) + "px";
         });
       }
       layoutTreeGifts();
